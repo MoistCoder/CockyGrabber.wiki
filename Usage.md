@@ -1,5 +1,3 @@
-## Usage
-
 ### Importing CockyGrabber
 
 ```cs
