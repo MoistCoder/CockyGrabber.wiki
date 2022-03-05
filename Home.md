@@ -1,4 +1,4 @@
-### Welcome to the CockyGrabber wiki!
+Welcome to the CockyGrabber wiki!
 
 CockyGrabber is a C# library for the collection of browser information such as cookies, logins, and more. It's also very easy to integrate into your Projects.
 
