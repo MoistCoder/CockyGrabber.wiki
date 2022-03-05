@@ -5,7 +5,7 @@ CockyGrabber is a C# library for the collection of browser information such as c
 ## Table Of Contents
 
 1. [Integration](#integration)
-2. [Usage](#usage)
+2. [Usage](https://github.com/MoistCoder/CockyGrabber/wiki/Usage)
     * [Importing CockyGrabber](#importing-cockygrabber)
     * [Grabbing Cookies](#grabbing-cookies)
     * [Grabbing Logins](#grabbing-logins)
