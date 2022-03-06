@@ -134,3 +134,31 @@ var firefox_roblox_cookies = grabber.GetCookiesBy(Firefox.CookieHeader.host, ".r
 ```
 
 > *(A documentation for the Item Headers such as `Chromium.LoginHeader` and `Firefox.LoginHeader` will come in near future)*
+
+## Catching Exceptions
+
+CockyGrabber also gives you the option to catch unexpected occurrences like errors:
+
+```cs
+try
+{
+    // Grab them Cookies and Logins:
+    var c = grabber.GetCookies();
+    var l = grabber.GetLogins();
+}
+catch (CookieDatabaseNotFoundException e) // COOKIE DATABASE NOT FOUND
+{
+    Console.WriteLine("ERROR! The Cookie DB couldn't be found!");
+    Console.WriteLine("Original Exception: " + e);
+}
+catch (LoginDatabaseNotFoundException e) // LOGIN DATABASE NOT FOUND
+{
+    Console.WriteLine("ERROR! The Login DB couldn't be found!");
+    Console.WriteLine("Original Exception: " + e);
+}
+catch (LocalStateNotFoundException e) // 'LOCAL STATE' FILE THAT STORES THE KEY FOR THE DECRYPTION WAS NOT FOUND
+{
+    Console.WriteLine("ERROR! The 'Local State' file couldn't be found!");
+    Console.WriteLine("Original Exception: " + e);
+}
+```
