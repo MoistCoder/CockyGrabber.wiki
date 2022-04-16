@@ -1,22 +1,24 @@
 ## Importing CockyGrabber
 
+*Note:* You will need to add `System.Data.SQLite` to your project. The package can be downloaded from the [official website](https://system.data.sqlite.org/) or from [NuGet](https://www.nuget.org/packages/System.Data.SQLite/). (In future versions of CockyGrabber, this won't be necessary)
+
 ```cs
 using CockyGrabber;
 using CockyGrabber.Grabbers;
 ```
 
-## Grabbing Cookies
+## Grabbing Information
 
-### Grabbing Cookies from Chromium/Blink-based Browsers
+### Grabbing Information from Chromium/Blink-based Browsers
 
-Grabbing Chrome cookies using the `ChromeGrabber`:
+Example that shows how to grab Chrome cookies using the `ChromeGrabber`:
 
 ```cs
 ChromeGrabber grabber = new ChromeGrabber(); // Create Grabber
 var cookies = grabber.GetCookies(); // Collect all Cookies with GetCookies()
 
 // Print the Hostname, Name, and Value of every cookie:
-foreach(Blink.Cookie cookie in cookies) // Chrome is Blink based so it uses Blink.Cookie
+foreach (Blink.Cookie cookie in cookies) // Chrome is Blink based so it uses Blink.Cookie
 {
     string cookieHostname = cookie.HostKey;
     string cookieName = cookie.Name;
@@ -25,18 +27,18 @@ foreach(Blink.Cookie cookie in cookies) // Chrome is Blink based so it uses Blin
 }
 ```
 
-*To collect the Cookies of any other Chromium/Blink-based browser just replace `ChromeGrabber` with `OperaGxGrabber`, `BraveGrabber`, or `EdgeGrabber`, and so on...*
+*To collect browser information of any other Chromium/Blink-based browser just replace `ChromeGrabber` with `OperaGxGrabber`, `BraveGrabber`, or `EdgeGrabber`, and so on...*
 
-### Grabbing Cookies from Gecko-based Browsers
+### Grabbing Information from Gecko-based Browsers
 
-Here is an example with the `FirefoxGrabber`:
+Example that shows how to grab Chrome cookies using the `FirefoxGrabber`:
 
 ```cs
 FirefoxGrabber grabber = new FirefoxGrabber(); // Create Grabber
 var cookies = grabber.GetCookies(); // Collect all Cookies with GetCookies()
 
 // Print Hostname, Name, and Value of every cookie:
-foreach(Gecko.Cookie cookie in cookies) // Firefox is Gecko-based so it uses Gecko.Cookie
+foreach (Gecko.Cookie cookie in cookies) // Firefox is Gecko based so it uses Gecko.Cookie
 {
     string cookieHostname = cookie.Host;
     string cookieName = cookie.Name;
@@ -45,36 +47,15 @@ foreach(Gecko.Cookie cookie in cookies) // Firefox is Gecko-based so it uses Gec
 }
 ```
 
-## Grabbing Logins
-
-### Grabbing Logins from Chromium/Blink-based Browsers
-
-Example using `BraveGrabber`:
+CockyGrabber can also grab information like Logins, Downloads, Bookmarks and History:
 
 ```cs
-BraveGrabber grabber = new BraveGrabber(); // Create Grabber
+(GRABBER) grabber = new (GRABBER); // Create Grabber
+
+var bookmarks = grabber.GetBookmarks(); // Collect all Bookmarks with GetBookmarks()
+var downloads = grabber.GetDownloads(); // Collect all Downloads with GetDownloads()
 var logins = grabber.GetLogins(); // Collect all Logins with GetLogins()
-
-// Print the Origin(URL), Username value and Password value of every Login:
-foreach(Blink.Login login in logins) // Brave is Blink based so it uses Blink.Login
-{
-    string loginUrl = login.OriginUrl;
-    string loginUsername = login.UsernameValue;
-    string loginPassword = login.PasswordValue;
-    Console.WriteLine($"{loginUrl}: {loginUsername} = {loginPassword}");
-}
-```
-
-*Same thing goes here if you want to collect OperaGx, Chrome or Edge Cookies just replace `BraveGrabber` with `OperaGxGrabber`, `EdgeGrabber`, ...*
-
-### Grabbing Logins from Gecko-based Browsers
-
-```cs
-FirefoxGrabber grabber = new FirefoxGrabber();
-var logins = grabber.GetLogins();
-
-foreach(Firefox.Login login in logins)
-// ...
+var history = grabber.GetHistory(); // Collect all History with GetHistory()
 ```
 
 ## Grabbing data from multiple Browsers
@@ -87,43 +68,55 @@ UniversalGrabber grabber = new UniversalGrabber(); // Create Grabber
 
 var cookies = grabber.GetAllBlinkCookies(); // Collect the Cookies from all Chromium/Blink based browsers
 var logins = grabber.GetAllBlinkLogins(); // Collect the Logins from all Chromium/Blink based browsers
+var bookmarks = grabber.GetAllBlinkBookmarks(); // Collect the Bookmarks from all Chromium/Blink based browsers
+var history = grabber.GetAllBlinkHistory(); // Collect the History from all Chromium/Blink based browsers
+var downloads = grabber.GetAllBlinkDownloads(); // Collect the Downloads from all Chromium/Blink based browsers
 ```
 
-and here is how to get **EVERYTHING**:
+Gecko-based browsers are not very different from Chromium/Blink-based browsers, so you can use the same code to get data from them:
 
 ```cs
 UniversalGrabber grabber = new UniversalGrabber(); // Create Grabber
 
-var all_cookies = grabber.GetAllCookies(); // Collect Cookies from ALL browsers
-var blink_cookies = all_cookies.Item1; // Simplify the grabbed Chromium/Blink Cookies
-var gecko_cookies = all_cookies.Item2; // Simplify the grabbed Gecko Cookies
-
-var all_logins = grabber.GetAllLogins(); // Collect Logins from ALL browsers
-var blink_logins = all_logins.Item1; // Simplify the grabbed Chromium/Blink Logins
-var gecko_logins = all_logins.Item2; // Simplify the grabbed Gecko Logins
+var cookies = grabber.GetAllGeckoCookies(); // Collect the Cookies from all Gecko based browsers
+var logins = grabber.GetAllGeckoLogins(); // Collect the Logins from all Gecko based browsers
+var bookmarks = grabber.GetAllBlinkBookmarks(); // Collect the Bookmarks from all Gecko based browsers
+var history = grabber.GetAllGeckoHistory(); // Collect the History from all Gecko based browsers
+var downloads = grabber.GetAllBlinkDownloads(); // Collect the Downloads from all Gecko based browsers
 ```
 
 ## Getting specific data by Headers
 
-Say you want to grab the cookies or logins of a specific hostname/website; how would you do it?
-You use the *"Get-By Methods"* like `GetCookiesBy()` or `GetLoginsBy()`!
+Say you want to grab the logins of a specific hostname/website; how would you do it?
+You use the `GetLoginsBy()` Method!
 
 Here is an example with the `EdgeGrabber`:
 
 ```cs
 EdgeGrabber grabber = new EdgeGrabber(); // Create Grabber
 
-// Collect all Instagram Cookies:
-var instagram_cookies = grabber.GetCookiesBy(Chromium.CookieHeader.host_key, ".instagram.com");
-
 // Collect all Discord Logins:
-var discord_logins = grabber.GetLoginsBy(Chromium.LoginHeader.origin_url, "https://discord.com/login");
+var discord_logins = grabber.GetLoginsBy(Blink.LoginHeader.origin_url, "https://discord.com/login");
 
 // Collect the Logins that have the same password as you specified:
-var logins_by_pswd = grabber.GetLoginsBy(Chromium.LoginHeader.password_value, "password123");
+var logins_by_pswd = grabber.GetLoginsBy(Blink.LoginHeader.password_value, "password123");
 ```
 
-> *(A documentation for the Item Headers such as `Blink.LoginHeader` and `Gecko.LoginHeader` will come in near future)*
+Obviously you can also grab other specific data:
+
+```cs
+// Collect all Instagram Cookies:
+var instagram_cookies = grabber.GetCookiesBy(Blink.CookieHeader.host_key, ".instagram.com");
+
+// Collect all Google Bookmarks:
+var google_bookmarks = grabber.GetBookmarksBy(Blink.CookieHeader.url, "https://google.com");
+
+// ...
+```
+
+There are more headers you can use, but the ones I have listed are the most common ones.
+
+> *(A documentation for the Item Headers such as `Blink.LoginHeader` and `Gecko.CookieHeader` will come in near future)*
 
 ## Catching Exceptions
 
@@ -186,6 +179,22 @@ public class CustomBlinkGrabber : BlinkGrabber
         {
             // This is the path to the Login Database
             return $"C:\\Users\\{Environment.UserName}\\AppData\\Local\\CustomBrowser\\Default\\Login Data";
+        }
+    }
+    public override string HistoryPath
+    {
+        get
+        {
+            // This is the path to the History Database
+            return $"C:\\Users\\{Environment.UserName}\\AppData\\Local\\CustomBrowser\\Default\\History";
+        }
+    }
+    public override string BookmarkPath
+    {
+        get
+        {
+            // This is the path to the Bookmark Database
+            return $"C:\\Users\\{Environment.UserName}\\AppData\\Local\\CustomBrowser\\Default\\Bookmarks";
         }
     }
 }
